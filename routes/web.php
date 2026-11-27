@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 
@@ -19,4 +18,15 @@ Route::middleware(["guest"])->group(function () {
     })->name("register");
 
     Route::post('/register', [UserController::class, 'register'])->name('user.register');
+});
+
+Route::middleware('auth')->group(function () {
+
+    Route::post('/logout', [AuthController::class, 'logout'])
+    ->name('logout');
+
+    Route::get('/home', function () {
+        return view('home.index');
+    })->name('home');
+
 });

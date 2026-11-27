@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -23,23 +24,34 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
+        $remember = $request->boolean('remember');
+
+
+
         // Vérifier les identifiants
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, $remember)) {
 
             // Régénérer la session
             $request->session()->regenerate();
 
-            return view("home.index");
+
+            return redirect()->intended("home");
         }
 
         // Identifiants incorrects
         return back()->withErrors([
-            'mail' => 'Adresse e-mail ou mot de passe incorrect.',
-        ])->onlyInput('mail');
+            'email' => 'Adresse e-mail ou mot de passe incorrect.',
+        ])->onlyInput('email');
     }
 
+    public function logout(Request $request): RedirectResponse
+    {
+        Auth::logout();
 
+        $request->session()->invalidate();
 
+        $request->session()->regenerateToken();
 
-
+        return redirect('/');
+    }
 }
