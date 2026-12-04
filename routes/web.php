@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnnonceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -28,5 +29,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/home', function () {
         return view('home.index');
     })->name('home');
+
+    Route::get('/create-offer',[AnnonceController::class, 'annonceCreateView'])->name('creation-offre');
+
+    Route::post('/register-offer', [AnnonceController::class, 'offerRegister'])->name('gerister-offer');
 
 });

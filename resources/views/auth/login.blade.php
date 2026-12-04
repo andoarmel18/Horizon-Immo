@@ -1,10 +1,11 @@
-@extends("authBase")
+@extends("base")
 @section("titre", "Page de connexion")
 @section('contenu')
 <div class="justify-content-center grid grid-cols-3 my-10">
     <div></div>
     <div class="menu show position-static" style="--bs-menu-min-width: 300px;">
         <form method="post" action="{{ route("login") }}" class="d-flex flex-column gap-3 p-3">
+            @csrf
             <div>
                 <label for="exampleMenuFormEmail1" class="form-label">Adresse mail</label>
                 <input name="email" type="text" class="form-control" id="exampleMenuFormEmail1"

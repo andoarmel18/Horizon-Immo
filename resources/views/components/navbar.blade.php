@@ -1,8 +1,8 @@
 <nav class="navbar fixed-top md:navbar-expand bg-1 rounded-4">
     <div class="container-fluid">
-        <a class="navbar-brand" href="#">
-            <i class="bi bi-house-door"></i>
-            Accueil</a>
+        <a class="navbar-brand" href="{{ route('home') }}">
+            <img src="{{ asset('images/logo-horizon-immo-transparent.png') }}" class="img-fluid rounded-3" alt="Maison" style="width: 90px; height: 50px;">
+        </a>
         <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
             aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
@@ -27,6 +27,11 @@
 
                     <li class="nav-item">
                         @if (auth()->user()->role == 'vendeur' || auth()->user()->role == 'intermediaire')
+
+                            <a class="nav-link" href="{{ route('creation-offre') }}">
+                               <i class="bi bi-send"></i>
+                                Publier une offre
+                            </a>
 
                             <a class="nav-link" href="#">
                                 <i class="bi bi-megaphone"></i>
