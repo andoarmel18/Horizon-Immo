@@ -17,8 +17,8 @@ class Piece_joint extends Model
 {
     use HasUuids;
 
-    protected $table = 'piece_jointes';
+    protected $table = 'piece_joints';
     public function annonce(){
-        return $this->belongsTo(Annonce::class);
+        return $this->belongsTo(Annonce::class,'id_annonce');
     }
 }

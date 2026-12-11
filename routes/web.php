@@ -10,28 +10,30 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(["guest"])->group(function () {
 
-    Route::get("/", [AuthController::class, "is_signed"])->name('login.page');
+    Route::get("/login", function () {
+        return view('auth.login');
+    })->name('login.page');
 
-    Route::post("/", [AuthController::class, "login"])->name('login');
+    Route::post("/login", [AuthController::class, "login"])->name('login');
 
     Route::get("/register", function () {
         return view("auth.register");
     })->name("register");
 
     Route::post('/register', [UserController::class, 'register'])->name('user.register');
+    Route::get('/', [AnnonceController::class, 'showOffer'])->name('home');
+    Route::get('/offre/image/{id}', [AnnonceController::class, 'showImage'])
+        ->name('offre.image');
 });
 
 Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
-    ->name('logout');
+        ->name('logout');
 
-    Route::get('/home', function () {
-        return view('home.index');
-    })->name('home');
 
-    Route::get('/create-offer',[AnnonceController::class, 'annonceCreateView'])->name('creation-offre');
+
+    Route::get('/create-offer', [AnnonceController::class, 'annonceCreateView'])->name('creation-offre');
 
     Route::post('/register-offer', [AnnonceController::class, 'offerRegister'])->name('gerister-offer');
-
 });

@@ -15,6 +15,7 @@
     <form action="{{ route('gerister-offer') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
+
         <div class="container">
 
             <!-- Images -->

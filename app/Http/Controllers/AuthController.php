@@ -8,13 +8,11 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function is_signed()
-    {
-        if (Auth::check()) {
-            return view("home.index");
-        }
-        return view("auth.login");
-    }
+    // public function is_signed()
+    // {
+
+    //     return view("auth.login");
+    // }
 
     public function login(Request $request)
     {

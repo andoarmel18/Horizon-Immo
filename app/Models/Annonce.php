@@ -62,7 +62,7 @@ class Annonce extends Model
 
     public function piece_joints()
     {
-        return $this->hasMany(Piece_joint::class);
+        return $this->hasMany(Piece_joint::class,'id_annonce');
     }
 
     public function commentaire()

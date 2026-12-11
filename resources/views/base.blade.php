@@ -56,9 +56,10 @@
             </div>
         @endif
 
-        @auth
+        @if (!request()->routeIs('login.page', 'register'))
             @include('components.navbar')
-        @endauth
+        @endif
+
         @yield('contenu')
         <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
             <div class="toast-header">
