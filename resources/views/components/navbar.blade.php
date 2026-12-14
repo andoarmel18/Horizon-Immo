@@ -104,7 +104,7 @@
                 @else
                     <div class="gap-4">
                         <a href="{{ route('login') }}" class="btn-solid theme-info">Se connecter</a>
-                        <Button type="button" class="btn-solid theme-success">S'inscrire</button>
+                        <a href="{{ route("register") }}" class="btn-solid theme-success">S'inscrire</a>
                     </div>
                 @endauth
 

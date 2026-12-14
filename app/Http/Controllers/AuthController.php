@@ -8,11 +8,6 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // public function is_signed()
-    // {
-
-    //     return view("auth.login");
-    // }
 
     public function login(Request $request)
     {
@@ -28,12 +23,18 @@ class AuthController extends Controller
 
         // Vérifier les identifiants
         if (Auth::attempt($credentials, $remember)) {
+            if (Auth::user()->statut !== 'actif') {
+                Auth::logout();
 
+                return back()->withErrors([
+                    'email' => 'Votre compte est désactivé. Veuillez contacter l’administrateur.',
+                ])->onlyInput('email');
+            }
             // Régénérer la session
             $request->session()->regenerate();
 
 
-            return redirect()->intended("home");
+            return redirect()->intended();
         }
 
         // Identifiants incorrects
